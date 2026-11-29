@@ -102,7 +102,7 @@ y(t) = x_1(t)x_2(t)
 $$
 
 The Fourier transform of $y(t)$ is given by two delta functions per cosine term:[^cos-ft]
-
+ssss
 $$
 \begin{multline}
 Y(\omega)=\frac{\pi}{2}\Bigl(

@@ -38,35 +38,83 @@ We have already encountered the convolution operator in Section {ref}`sec:impuls
   
 - **Proof of the convolution theorem:** Using the Fourier Transform (Equation {ref}`eq-FT`):
 
-```{math}
-:label: eq-conv-proof
+  ```{math}
+  :label: eq-conv-proof
+  
+  \begin{aligned}
+  Y(\omega)
+  &=\frac{1}{2\pi}X_1(\omega) \otimes X_2(\omega)\\
+  &=\frac{1}{2\pi}\int_{-\infty}^\infty X_1(s)X_2(\omega-s)\,\mathrm{d}s\\
+  &=\frac{1}{2\pi}\int_{-\infty}^\infty
+  \left(\int_{-\infty}^\infty x_1(t)e^{-ist}\,\mathrm{d}t\right)
+  \left(\int_{-\infty}^\infty x_2(\tilde{t})e^{-i(\omega-s)\tilde{t}}\,\mathrm{d}\tilde{t}\right)
+  \,\mathrm{d}s\\
+  &=\frac{1}{2\pi}\int_{-\infty}^\infty\int_{-\infty}^\infty
+  x_1(t)x_2(\tilde{t})e^{-i\omega\tilde{t}}
+  \left(\int_{-\infty}^\infty e^{-is(t-\tilde{t})}\,\mathrm{d}s\right)
+  \,\mathrm{d}t\,\mathrm{d}\tilde{t}\\
+  &=\int_{-\infty}^\infty\int_{-\infty}^\infty
+  x_1(t)x_2(\tilde{t})e^{-i\omega\tilde{t}}
+  \delta(t-\tilde{t})
+  \,\mathrm{d}t\,\mathrm{d}\tilde{t}\\
+  &=\int_{-\infty}^\infty
+  x_1(t)x_2(t)e^{-i\omega t}
+  \,\mathrm{d}t.
+  \end{aligned}
+  ```
+  
+  And we do indeed see that this is the Fourier Transform of
+  $y(t)=x_1(t)x_2(t)$.[^reference]
+  The proof of the reverse case is obtained in a similar fashion.
 
+An important example of the convolution theorem is the relation between input and output signals. In the time domain this relation is given by {eq}`eq-impulseconv`, with $h(t)$ the impulse response function:
+
+$$
 \begin{aligned}
-Y(\omega)
-&=\frac{1}{2\pi}X_1(\omega) \otimes X_2(\omega)\\
-&=\frac{1}{2\pi}\int_{-\infty}^\infty X_1(s)X_2(\omega-s)\,\mathrm{d}s\\
-&=\frac{1}{2\pi}\int_{-\infty}^\infty
-\left(\int_{-\infty}^\infty x_1(t)e^{-ist}\,\mathrm{d}t\right)
-\left(\int_{-\infty}^\infty x_2(\tilde{t})e^{-i(\omega-s)\tilde{t}}\,\mathrm{d}\tilde{t}\right)
-\,\mathrm{d}s\\
-&=\frac{1}{2\pi}\int_{-\infty}^\infty\int_{-\infty}^\infty
-x_1(t)x_2(\tilde{t})e^{-i\omega\tilde{t}}
-\left(\int_{-\infty}^\infty e^{-is(t-\tilde{t})}\,\mathrm{d}s\right)
-\,\mathrm{d}t\,\mathrm{d}\tilde{t}\\
-&=\int_{-\infty}^\infty\int_{-\infty}^\infty
-x_1(t)x_2(\tilde{t})e^{-i\omega\tilde{t}}
-\delta(t-\tilde{t})
-\,\mathrm{d}t\,\mathrm{d}\tilde{t}\\
-&=\int_{-\infty}^\infty
-x_1(t)x_2(t)e^{-i\omega t}
-\,\mathrm{d}t.
+y(t) &= h(t)\otimes x(t) \,,
 \end{aligned}
-```
+$$
 
-And we do indeed see that this is the Fourier Transform of
-$y(t)=x_1(t)x_2(t)$.[^reference]
-The proof of the reverse case is obtained in a similar fashion.
+while in the frequency domain it is given by {eq}`eq-y`, with $H(\omega)$ the transfer function and Fourier transform of $h(t)$:
 
+$$
+\begin{aligned}
+Y(\omega) &= H(\omega)X(\omega) \,.
+\end{aligned}
+$$
+
+The convolution of two signals is generally not very easy to visualize. In Karu's book {cite}`Kar02` there is an explanation of how, by moving and mirroring the signals, you can determine the overlap of the signals and by extension the convolution. We will, however, not look into this any further. There is, however, one simple convolution that we will use: the convolution of a signal with the delta function, or with a row of delta functions (think of a comb-like signal).
+
+We will use convolution with delta functions in both the time and frequency domains, as shown in {numref}`fig-Modulatie`, {numref}`fig-Convolutie1`, and {numref}`fig-Convolutie2`. Why convolution with a delta function is so important will be shown in the first example. In the second example we show how convolution can be used to explain how an AM radio signal is modulated.
+
+### Example convolution 1: Product of cosines
+
+To make direct use of the previous proof, we consider the product of two cosines with frequencies $\omega_1$ and $\omega_2$:
+
+$$
+\begin{aligned}
+x_1(t) &= \cos(\omega_1 t) \,,\\
+x_2(t) &= \cos(\omega_2 t) \,,\\
+y(t) = x_1(t)x_2(t)
+&= \cos(\omega_1 t)\cos(\omega_2 t)\\
+&= \frac{\cos((\omega_1+\omega_2)t)+\cos((\omega_1-\omega_2)t)}{2} \,.
+\end{aligned}
+$$
+
+The Fourier transform of $y(t)$ is given by two delta functions per cosine term:[^cos-ft]
+
+$$
+\begin{multline}
+Y(\omega)=\frac{\pi}{2}\Bigl(
+\delta(\omega+\omega_1+\omega_2)
++\delta(\omega-\omega_1-\omega_2) \\
++\delta(\omega+\omega_1-\omega_2)
++\delta(\omega-\omega_1+\omega_2)
+\Bigr) \,.
+\end{multline}
+$$
+
+[^cos-ft]: The Fourier transform of $\cos(\omega_0 t)$ is $\pi\left(\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right)$.
 [^reference]: In the second-to-last line of the derivation we have used
 $\frac{1}{2\pi}\int_{-\infty}^{\infty} e^{ix(a-b)}\,\mathrm{d}x
 =\delta(a-b)$.

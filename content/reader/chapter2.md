@@ -104,14 +104,14 @@ $$
 The Fourier transform of $y(t)$ is given by two delta functions per cosine term:[^cos-ft]
 ssss
 $$
-\begin{multline}
+\begin{aligned}
 Y(\omega)=\frac{\pi}{2}\Bigl(
 \delta(\omega+\omega_1+\omega_2)
 +\delta(\omega-\omega_1-\omega_2) \\
 +\delta(\omega+\omega_1-\omega_2)
 +\delta(\omega-\omega_1+\omega_2)
 \Bigr) \,.
-\end{multline}
+\end{aligned}
 $$
 
 [^cos-ft]: The Fourier transform of $\cos(\omega_0 t)$ is $\pi\left(\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right)$.

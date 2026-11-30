@@ -192,12 +192,10 @@ Amplitude modulation has a number of advantages and disadvantages compared to ot
 
 To familiarise yourself with 
 
-```{admonition} Exercise set 
+```{exercise} ### Exercise set 
 :label: my-exercise
 :class: dropdown
-:enumerator: E%s
-(sectie:Modulatie)=
-### Exercise set 1
+:enumerator: E.%s
 
 - **Question:** Explain what the frequency spectrum looks like after amplitude modulation with a signal of $100\,\mathrm{kHz}$ is applied to a radio signal with a bandwidth of $5\,\mathrm{kHz}$ by using the convolution theorem.
 

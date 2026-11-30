@@ -316,7 +316,8 @@ An important property of all Fourier transforms is that the sum of the square of
 
 This theorem is useful when calculating the contribution of noise to your signal by only looking at the frequency spectrum of the noise. This theorem will mainly be used in Chapter {ref}`Chap:Ruis`.
 
-**Wikipedia:** <http://en.wikipedia.org/wiki/Fourier_transform>
+[**Wikipedia article on Fourier Transform**](http://en.wikipedia.org/wiki/Fourier_transform)
+
 **2: Fourier Series (FS)**
 
 ***$x(t)$ is continuous and periodic/finite`***

@@ -196,7 +196,8 @@ To familiarise yourself with
 :label: my-exercise
 :class: dropdown
 (sectie:Modulatie)=
-### Example convolution 2: Modulation of radio signals
+### Exercise set 1
+
 
 - **Question:** Explain what the frequency spectrum looks like after amplitude modulation with a signal of $100\,\mathrm{kHz}$ is applied to a radio signal with a bandwidth of $5\,\mathrm{kHz}$ by using the convolution theorem.
 

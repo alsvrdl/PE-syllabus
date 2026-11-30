@@ -192,7 +192,7 @@ Amplitude modulation has a number of advantages and disadvantages compared to ot
 
 To familiarise yourself with 
 
-```{exercise} ### Exercise set 
+```{exercise} exercise set
 :label: my-exercise
 :class: dropdown
 :enumerator: E.%s

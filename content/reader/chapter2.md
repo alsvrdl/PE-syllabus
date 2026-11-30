@@ -113,7 +113,7 @@ Y(\omega)=\frac{\pi}{2}\Bigl(
 \Bigr) \,.
 \end{aligned}
 $$
-```{figure} ../figures/H2_Convolutie_cosinus.pdf
+```{figure} ../figures/H2_Convolutie_cosinus.png
 :width: 100%
 :name: fig:concos
 :label: fig:concos

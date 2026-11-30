@@ -161,6 +161,25 @@ $$
 
 We see that this is indeed equal to Equation {eq}`eq:Ycos`. This example for the cosines extends to other convolutions with delta functions, as we shall see in the next example.
 
+(sectie:Modulatie)=
+#### Example convolution 2: Modulation of radio signals
+
+- **Question:** Explain what the frequency spectrum looks like after amplitude modulation with a signal of $100\,\mathrm{kHz}$ is applied to a radio signal with a bandwidth of $5\,\mathrm{kHz}$ by using the convolution theorem.
+
+- **Answer:** Amplitude modulation (AM) is a simple form of modulation wherein an original data signal $x(t)$ is multiplied by a carrier signal, a cosine with frequency $f_d$ (angular frequency $\omega_d = 2\pi f_d$) and amplitude $A$, to create a new signal $u(t)$. Multiplication in the time domain corresponds to convolution in the frequency domain. A single cosine with frequency $f$ consists of two delta functions at $-f$ and $f$ in the frequency domain. This gives
+
+$$
+\begin{aligned}
+u(t) &= x(t)\,A\cos(\omega_d t)\,, \\
+U(\omega) &= \frac{1}{2\pi}X(\omega)\otimes
+A\left[\pi\left(\delta(\omega-\omega_d)+\delta(\omega+\omega_d)\right)\right]\, .
+\end{aligned}
+$$
+
+For $f_d = 100\,\mathrm{kHz}$ and $X(\omega)$ only having non-zero values between $-5\,\mathrm{kHz}$ and $5\,\mathrm{kHz}$, the result is shown in {ref}`fig:Modulatie`.
+
+By using a different carrier-wave frequency for every radio station, multiple radio stations can be received simultaneously because they are distinguishable from one another in the frequency domain. The difference between the highest and lowest absolute value of the signal frequency is called the bandwidth.
+
 
 [^cos-ft]: The Fourier transform of $\cos(\omega_0 t)$ is $\pi\left(\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right)$.
 [^reference]: In the second-to-last line of the derivation we have used

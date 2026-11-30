@@ -19,7 +19,7 @@ We have already encountered the convolution operator in Section {ref}`sec:impuls
 
   $$
   y(x)=\int_{-\infty}^\infty u(s) v(x-s) \mathrm{d}s \overset{\text{def}}{=} u(x) \otimes v(x) 
-  $$ (eq:convolution)
+  $$ (eq:Convolutie)
   
   The convolution operation is commutative, $u \otimes v = v \otimes u$,distributive,
   $u \otimes (v_1 + v_2)=u \otimes v_1 + u \otimes v_2,$ and associative,
@@ -27,7 +27,7 @@ We have already encountered the convolution operator in Section {ref}`sec:impuls
 - **Convolution theorem:** The Fourier Transform $Y(\omega)$ of the product of two signals $x_1(t)$ and $x_2(t)$ is equal to the convolution of their individual Fourier Transforms:
   
   ```{math}
-  :label: eq-convolutie
+  :label: eq-convolutieT
   \begin{aligned}
   y(t)&=x_1(t)x_2(t),\\
   Y(\omega)&=\frac{1}{2\pi}X_1(\omega)\otimes X_2(\omega).

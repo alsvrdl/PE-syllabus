@@ -243,7 +243,7 @@ The Fourier Transform (FT) that we came across in Chapter {ref}`Chapter:Elektris
 
 The four Fourier transforms have their own names, and due to their special properties may be defined differently from the standard Fourier Transform that we have seen in Chapter {ref}`Chapter:Elektrisch`. We will see that by making use of the Convolution theorem all the different Fourier transforms may be understood to be special cases of the standard Fourier Transform. In this reader we refer to a Fourier transform (without a capital T) as a general term that encompasses all four different transforms.
 
-```{figure} ../figures/H2_fouriertransforms3.pdf
+```{figure} ../figures/H2_fouriertransforms3.png
 :width: 100%
 :name: fig-fouriertransforms
 :label: fig:fouriertransforms

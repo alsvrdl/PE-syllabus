@@ -252,7 +252,7 @@ Figure {ref}`fig:fouriertransforms` gives an overview of the four Fourier transf
 
 [^ft-definitions]: The definitions sometimes differ from other sources in the pre-factors used, pluses and minuses, and whether angular frequency $\omega$ or frequency $f$ is used.
 
-**I: Fourier Transform (FT)**
+**$\RomanNumeralCaps{1}$: Fourier Transform (FT)**
 
 *x(t) is continuous and aperiodic*
 

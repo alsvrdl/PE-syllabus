@@ -195,9 +195,9 @@ To familiarise yourself with
 ```{admonition} Exercise set 
 :label: my-exercise
 :class: dropdown
+:enumerator: E%s
 (sectie:Modulatie)=
 ### Exercise set 1
-
 
 - **Question:** Explain what the frequency spectrum looks like after amplitude modulation with a signal of $100\,\mathrm{kHz}$ is applied to a radio signal with a bandwidth of $5\,\mathrm{kHz}$ by using the convolution theorem.
 

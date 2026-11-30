@@ -193,6 +193,35 @@ Amplitude modulation has a number of advantages and disadvantages compared to ot
 ```{exercise}
 :label: my-exercise
 :class: dropdown
+(sectie:Modulatie)=
+### Example convolution 2: Modulation of radio signals
+
+- **Question:** Explain what the frequency spectrum looks like after amplitude modulation with a signal of $100\,\mathrm{kHz}$ is applied to a radio signal with a bandwidth of $5\,\mathrm{kHz}$ by using the convolution theorem.
+
+- **Answer:** Amplitude modulation (AM) is a simple form of modulation wherein an original data signal $x(t)$ is multiplied by a carrier signal, a cosine with frequency $f_d$ (angular frequency $\omega_d = 2\pi f_d$) and amplitude $A$, to create a new signal $u(t)$. Multiplication in the time domain corresponds to convolution in the frequency domain. A single cosine with frequency $f$ consists of two delta functions at $-f$ and $f$ in the frequency domain. This gives
+
+$$
+\begin{aligned}
+u(t) &= x(t)\,A\cos(\omega_d t)\,, \\
+U(\omega) &= \frac{1}{2\pi}X(\omega)\otimes
+A\left[\pi\left(\delta(\omega-\omega_d)+\delta(\omega+\omega_d)\right)\right]\, .
+\end{aligned}
+$$
+
+For $f_d = 100\,\mathrm{kHz}$ and $X(\omega)$ only having non-zero values between $-5\,\mathrm{kHz}$ and $5\,\mathrm{kHz}$, the result is shown in {ref}`fig:Modulatie`.
+
+By using a different carrier-wave frequency for every radio station, multiple radio stations can be received simultaneously because they are distinguishable from one another in the frequency domain. The difference between the highest and lowest absolute value of the signal frequency is called the bandwidth.
+
+```{figure} ../figures/H2_modulatie.png
+:width: 100%
+:name: fig:Modulatie
+:label: fig:Modulatie
+
+Example of how modulation of a (radio) signal can be understood using convolution. Above is the direct multiplication of the signal with a rapidly oscillating cosine. Below is the absolute value of the convolution of the Fourier transforms of both signals. The amplitude spectrum of the Fourier transform of a real signal is symmetric. We see that the frequency spectrum of the signal is shifted in the frequency domain. This modulation is used to allow multiple radio stations to be transmitted without interference occurring; low-frequency signals can only be received efficiently with large antennas.
+```
+
+Amplitude modulation has a number of advantages and disadvantages compared to other modulation techniques such as frequency modulation (FM). In FM, the frequency of the carrier wave is modulated instead of the amplitude as in AM. One disadvantage of AM is that it is very sensitive to interference. An advantage is that multiple signals can be listened to simultaneously, whereas doing this with FM would result in a whistling tone. Furthermore, FM requires a larger bandwidth, meaning fewer signals fit within a given frequency range. 
+
 ```
 
 [^cos-ft]: The Fourier transform of $\cos(\omega_0 t)$ is $\pi\left(\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right)$.

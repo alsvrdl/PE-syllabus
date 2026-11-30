@@ -220,7 +220,7 @@ By using a different carrier-wave frequency for every radio station, multiple ra
 
 Example of how modulation of a (radio) signal can be understood using convolution. Above is the direct multiplication of the signal with a rapidly oscillating cosine. Below is the absolute value of the convolution of the Fourier transforms of both signals. The amplitude spectrum of the Fourier transform of a real signal is symmetric. We see that the frequency spectrum of the signal is shifted in the frequency domain. This modulation is used to allow multiple radio stations to be transmitted without interference occurring; low-frequency signals can only be received efficiently with large antennas.
 ```
-```{solution} ex_opdr_1
+```{solution} exercise set
 :class: dropdown
 the solutions
 ```

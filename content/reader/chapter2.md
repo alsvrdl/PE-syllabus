@@ -4,7 +4,7 @@ numbering:
   headings: true
   enumerator: 2.%s
   exercise:
-    enumerator: E.%s
+    enumerator: set E.%s
 ---
 
 :::{figure} image.png

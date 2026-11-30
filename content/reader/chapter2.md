@@ -102,7 +102,7 @@ y(t) = x_1(t)x_2(t)
 $$
 
 The Fourier transform of $y(t)$ is given by two delta functions per cosine term:[^cos-ft]
-ssss
+
 $$
 \begin{aligned}
 Y(\omega)=\frac{\pi}{2}\Bigl(
@@ -113,6 +113,54 @@ Y(\omega)=\frac{\pi}{2}\Bigl(
 \Bigr) \,.
 \end{aligned}
 $$
+```{figure} ../figures/H2_Convolutie_cosinus.pdf
+:width: 100%
+:name: fig:concos
+:label: fig:concos
+
+On the left we have the Fourier Transform of the product of two cosines. We can use convolution to quickly determine the Fourier Transform of the product of two signals.
+```
+We can see the result in {numref}`fig:concos`. Now we would like to see if this result could have been obtained using convolution:
+
+$$
+\begin{aligned}
+Y(\omega)
+&=\frac{1}{2\pi} X_1(\omega) \otimes X_2(\omega)
+ =\frac{1}{2\pi}\int_{-\infty}^\infty X_1(\tilde{\omega}) X_2(\omega-\tilde{\omega}) \,\mathrm{d}\tilde{\omega}\\
+&=\frac{\pi}{2}\int_{-\infty}^\infty
+\left(\delta(\tilde{\omega}+\omega_1)+\delta(\tilde{\omega}-\omega_1)\right)
+\left(\delta(\omega-\tilde{\omega}-\omega_2)+\delta(\omega-\tilde{\omega}+\omega_1)\right)
+\,\mathrm{d}\tilde{\omega}\,.
+\end{aligned}
+$$
+
+Now use the fact that when integrating the product of two delta functions you can substitute the value of $\tilde{\omega}$ that makes the argument of the second delta function $0$ into the first delta function:
+
+$$
+\int_{-\infty}^\infty
+\delta(\tilde{\omega}+\omega_1)\delta(\omega-\tilde{\omega}-\omega_2)\,
+\mathrm{d}\tilde{\omega}
+=
+\delta(\omega+\omega_1-\omega_2)\,.
+$$
+
+When we use this we get:
+
+$$
+\begin{aligned}
+Y(\omega)
+=
+\frac{\pi}{2}\Big(
+&\delta(\omega+\omega_1+\omega_2)
++\delta(\omega-\omega_1-\omega_2)\\
+&+\delta(\omega+\omega_1-\omega_2)
++\delta(\omega-\omega_1+\omega_2)
+\Big)\,.
+\end{aligned}
+$$
+
+And we see that this is indeed equal to Equation {eq}`eq:Ycos`. This example for the cosines extends to other convolutions with delta functions as we shall see in the next example.
+
 
 [^cos-ft]: The Fourier transform of $\cos(\omega_0 t)$ is $\pi\left(\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right)$.
 [^reference]: In the second-to-last line of the derivation we have used

@@ -4,6 +4,7 @@
 
 name: Build and Deploy Website and PDF
 on:
+  workflow_dispatch: 
   push:
     # Runs on pushes targeting the default branch
     branches: [main]

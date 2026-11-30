@@ -162,7 +162,7 @@ $$
 We see that this is indeed equal to Equation {eq}`eq:Ycos`. This example for the cosines extends to other convolutions with delta functions, as we shall see in the next example.
 
 (sectie:Modulatie)=
-#### Example convolution 2: Modulation of radio signals
+### Example convolution 2: Modulation of radio signals
 
 - **Question:** Explain what the frequency spectrum looks like after amplitude modulation with a signal of $100\,\mathrm{kHz}$ is applied to a radio signal with a bandwidth of $5\,\mathrm{kHz}$ by using the convolution theorem.
 

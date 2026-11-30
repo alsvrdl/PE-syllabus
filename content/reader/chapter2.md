@@ -3,8 +3,16 @@ title: Chapter 2 - Signal processing
 numbering:
   headings: true
   enumerator: 2.%s
+  exercise:
+    enumerator: E.%s
 ---
 
+:::{figure} image.png
+:label: my-box
+:kind: box
+
+This figure will be numbered as "Box 1"
+:::
 
 In physical experiments, we measure signals for a certain amount of time after which the signal is cut off, this is called windowing. Moreover, the measuring of physical phenomena takes place at discrete time intervals through sampling. This is necessary when the measurements have to be digitized before they can be processed by a computer.
 
@@ -195,7 +203,7 @@ To familiarise yourself with
 ```{exercise} exercise set
 :label: my-exercise
 :class: dropdown
-:enumerator: E.%s
+:enumerator: 
 
 - **Question:** Explain what the frequency spectrum looks like after amplitude modulation with a signal of $100\,\mathrm{kHz}$ is applied to a radio signal with a bandwidth of $5\,\mathrm{kHz}$ by using the convolution theorem.
 

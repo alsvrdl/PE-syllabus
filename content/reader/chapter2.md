@@ -198,7 +198,7 @@ Example of how modulation of a (radio) signal can be understood using convolutio
 
 Amplitude modulation has a number of advantages and disadvantages compared to other modulation techniques such as frequency modulation (FM). In FM, the frequency of the carrier wave is modulated instead of the amplitude as in AM. One disadvantage of AM is that it is very sensitive to interference. An advantage is that multiple signals can be listened to simultaneously, whereas doing this with FM would result in a whistling tone. Furthermore, FM requires a larger bandwidth, meaning fewer signals fit within a given frequency range. 
 
-To familiarise yourself with 
+To familiarise yourself with convolution you can do the following exercise set:
 
 ```{exercise} exercise set
 :label: my-exercise
@@ -228,7 +228,100 @@ By using a different carrier-wave frequency for every radio station, multiple ra
 
 Example of how modulation of a (radio) signal can be understood using convolution. Above is the direct multiplication of the signal with a rapidly oscillating cosine. Below is the absolute value of the convolution of the Fourier transforms of both signals. The amplitude spectrum of the Fourier transform of a real signal is symmetric. We see that the frequency spectrum of the signal is shifted in the frequency domain. This modulation is used to allow multiple radio stations to be transmitted without interference occurring; low-frequency signals can only be received efficiently with large antennas.
 ```
+**Wikipedia:** <http://en.wikipedia.org/wiki/Convolution>
 
+(Chapter:FourierTransforms)=
+# Fourier Transforms
+
+> *The Fourier Transformation is a method to display information in a different way in order to gain a physical insight and facilitate calculations. Hence, it is important to obtain an intuition for the frequency domain.*
+
+A Fourier Transform is a method to display a signal in a different way in order to gain a deeper physical or mathematical insight. The reason that the Fourier Transform is so successful at this can be understood from Chapter {ref}`Chapter:Elektrisch`, where we saw that the complex exponentials are eigenfunctions of many electrical systems. As a result, the system can be fully characterized by the transfer function $H(\omega)$.
+
+Sampling of a signal in order to manipulate it on a computer makes the signal discrete. It also makes the signal finite because you measure for a certain time period $T$. In this chapter we will examine what effect these two properties have on signal processing by looking at, among others, their effect on the Fourier Transform.
+
+The Fourier Transform (FT) that we came across in Chapter {ref}`Chapter:Elektrisch` represents the most general form of a Fourier transformation. Nevertheless, the four different forms of a signal; discrete or continuous, periodic or non-periodic, all have their own specific Fourier transform. For example, with discrete signals we only have to use the finite number of points for a transformation rather than treating each point like a delta function within a continuous Fourier Transform.
+
+The four Fourier transforms have their own names, and due to their special properties may be defined differently from the standard Fourier Transform that we have seen in Chapter {ref}`Chapter:Elektrisch`. We will see that by making use of the Convolution theorem all the different Fourier transforms may be understood to be special cases of the standard Fourier Transform. In this reader we refer to a Fourier transform (without a capital T) as a general term that encompasses all four different transforms.
+
+```{figure} ../figures/H2_fouriertransforms3.pdf
+:width: 100%
+:name: fig-fouriertransforms
+:label: fig:fouriertransforms
+
+Overview of the four forms of the Fourier transform. Above the signal is given in the time domain, the modulus of the (complex) Fourier coefficients in the frequency domain are given below.
+```
+
+## Overview of the Fourier transforms
+
+Figure {ref}`fig:fouriertransforms` gives an overview of the four Fourier transforms. We will briefly examine and define each of the transforms.[^ft-definitions]
+
+- **Time interval $\Delta t$:** The amount of time in seconds between two data points of a measurement.
+- **Period $T$:** The total length in seconds of the measurement.
+
+[^ft-definitions]: The definitions sometimes differ from other sources in the pre-factors used, pluses and minuses, and whether angular frequency $\omega$ or frequency $f$ is used.
+
+### I: Fourier Transform (FT)
+
+*x(t) is continuous and aperiodic*
+
+All the information in a signal $x(t)$ is transferred, by means of the Fourier Transform, to a continuous function $X(\omega)$ in the frequency domain:
+
+```{math}
+:label: eq-FT2a
+
+X(\omega)= \int_{-\infty}^\infty x(t)e^{-i\omega t}\,\mathrm{d}t
+```
+
+```{math}
+:label: eq-FT2
+
+x(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}X(\omega)e^{i\omega t}\,\mathrm{d}\omega
+```
+
+An important property of all Fourier transforms is that the sum of the square of the function in both domains has to be equal. This is Parseval's theorem:
+
+- **Parseval's theorem:** For the Fourier Transform (Equation {eq}`eq-FT2`) the following applies for every signal $x(t)$:
+
+  ```{math}
+  :label: eq-Parseval2
+
+  \int_{-\infty}^{\infty}|x(t)|^2\,\mathrm{d}t
+  =
+  \frac{1}{2\pi}\int_{-\infty}^{\infty}|X(\omega)|^2\,\mathrm{d}\omega
+  =
+  \int_{-\infty}^{\infty}|X(f)|^2\,\mathrm{d}f
+  ```
+
+- **Proof of Parseval's theorem:** We use the expression for the inverse Fourier Transform and the expression for a delta function as used earlier to prove Equation {eq}`eq:Convolutie`:
+
+  ```{math}
+  \begin{aligned}
+  \frac{1}{2\pi}\int_{-\infty}^{\infty}|X(\omega)|^2\,\mathrm{d}\omega
+  &=
+  \frac{1}{2\pi}
+  \int_{-\infty}^{\infty}\mathrm{d}t
+  \int_{-\infty}^{\infty}\mathrm{d}\tilde{t}
+  \int_{-\infty}^{\infty}
+  x^*(t)x(\tilde{t})
+  e^{i\omega(t-\tilde{t})}
+  \,\mathrm{d}\omega \\
+  &=
+  \int_{-\infty}^{\infty}
+  x^*(t)\,\mathrm{d}t
+  \int_{-\infty}^{\infty}
+  x(\tilde{t})
+  \delta(t-\tilde{t})
+  \,\mathrm{d}\tilde{t} \\
+  &=
+  \int_{-\infty}^{\infty}
+  |x(t)|^2
+  \,\mathrm{d}t.
+  \end{aligned}
+  ```
+
+This theorem is useful when calculating the contribution of noise to your signal by only looking at the frequency spectrum of the noise. This theorem will mainly be used in Chapter {ref}`Chap:Ruis`.
+
+**Wikipedia:** <http://en.wikipedia.org/wiki/Fourier_transform>
 
 [^cos-ft]: The Fourier transform of $\cos(\omega_0 t)$ is $\pi\left(\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right)$.
 [^reference]: In the second-to-last line of the derivation we have used

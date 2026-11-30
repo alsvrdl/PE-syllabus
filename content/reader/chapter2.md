@@ -256,7 +256,7 @@ Figure {ref}`fig:fouriertransforms` gives an overview of the four Fourier transf
 
 [^ft-definitions]: The definitions sometimes differ from other sources in the pre-factors used, pluses and minuses, and whether angular frequency $\omega$ or frequency $f$ is used.
 
-**$\RomanNumeralCaps{1}$: Fourier Transform (FT)**
+**1: Fourier Transform (FT)**
 
 *x(t) is continuous and aperiodic*
 
@@ -318,6 +318,51 @@ An important property of all Fourier transforms is that the sum of the square of
 This theorem is useful when calculating the contribution of noise to your signal by only looking at the frequency spectrum of the noise. This theorem will mainly be used in Chapter {ref}`Chap:Ruis`.
 
 **Wikipedia:** <http://en.wikipedia.org/wiki/Fourier_transform>
+**2: Fourier Series (FS)**
+
+*`$x(t)$ is continuous and periodic/finite`*
+
+When a signal is periodic we see that the Fourier Transform of the signal only has non-zero Fourier coefficient at discrete values of $\omega_k=k\cdot\frac{2\pi}{T}$, with $T$ the period of the signal. We can understand this by using the convolution from the previous section, see {ref}`fig:Convolutie1`.
+
+The Fourier Series $X[k]$, with $k$ an integer, of a periodic signal $x(t)$ with period $T$ is given by:
+
+:::{math}
+:label: eq:FS
+
+\begin{aligned}
+X[k] &= \frac{1}{T} \int_0^T x(t)e^{\frac{-i2\pi kt}{T}}\,\mathrm{d}t \,,\\
+x(t) &= \sum_{k=-\infty}^{\infty} X[k]e^{\frac{i2\pi kt}{T}} \,.
+\end{aligned}
+:::
+
+```{figure} ../figures/H2_Convolutie_FS.png
+:width: 100%
+:name: fig:Convolutie1
+:label: fig:Convolutie1
+
+The Fourier Series can be explained using the Fourier Transform and convolution. Above you can see how a periodic signal can be constructed by the convolution of a single period with a series of delta functions. The Fourier Transform is equal to the direct product of the individual Fourier transforms. We see that the frequency resolution is equal to $1/T$.
+```
+
+We only have to consider the information of a single period when transforming the signal. This means that also a signal that has only been measured for a certain period $T$ can be transformed to the Fourier domain using a Fourier Series. However, upon performing the inverse Fourier Series it becomes clear that the signal, which was previously only defined between $t=0$ and $t=T$, is made continuous by repeating the signal over its measured period.
+
+Still, a computer works with not only a discrete frequency spectrum but also with discretised time. The Fourier transforms for these signals will be covered in the next two sections where we look at the Discrete Fourier Transform and the Discrete Time Fourier Transform.
+
+**Wikipedia:** <http://en.wikipedia.org/wiki/Fourier_series>
+
+**3: Discrete Time Fourier Transform (DTFT)**
+
+*`$x(t)$ is discrete and aperiodic`*
+
+Suppose we make a discrete set of measurements with a time interval $\Delta t$ between subsequent data points. Instead of a continuous signal $x(t)$ we are now dealing with a sampled signal $x_n=x[n\Delta t]$, a list of numbers wherein each number belongs to a specific discrete value of time $n\Delta t$. The DTFT is given by:
+
+:::{math}
+\begin{aligned}
+X(\tilde{\omega}) &= \sum_{n=-\infty}^{\infty} x_n e^{-i\tilde{\omega}n} \,,\\
+x_n &= \frac{1}{2\pi}\int_{-\pi}^{\pi} X(\tilde{\omega})e^{i\tilde{\omega}n}\,\mathrm{d}\tilde{\omega} \,.
+\end{aligned}
+:::
+
+Where $\tilde{\omega}=\omega\Delta t$ is the normalized (dimensionless) angular frequency with $\omega$ the physical frequency.
 
 [^cos-ft]: The Fourier transform of $\cos(\omega_0 t)$ is $\pi\left(\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right)$.
 [^reference]: In the second-to-last line of the derivation we have used

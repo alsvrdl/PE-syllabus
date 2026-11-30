@@ -257,8 +257,7 @@ Figure {ref}`fig:fouriertransforms` gives an overview of the four Fourier transf
 [^ft-definitions]: The definitions sometimes differ from other sources in the pre-factors used, pluses and minuses, and whether angular frequency $\omega$ or frequency $f$ is used.
 
 **1: Fourier Transform (FT)**
-
-*x(t) is continuous and aperiodic*
+***x(t) is continuous and aperiodic***
 
 All the information in a signal $x(t)$ is transferred, by means of the Fourier Transform, to a continuous function $X(\omega)$ in the frequency domain:
 
@@ -320,7 +319,7 @@ This theorem is useful when calculating the contribution of noise to your signal
 **Wikipedia:** <http://en.wikipedia.org/wiki/Fourier_transform>
 **2: Fourier Series (FS)**
 
-*`$x(t)$ is continuous and periodic/finite`*
+***$x(t)$ is continuous and periodic/finite`***
 
 When a signal is periodic we see that the Fourier Transform of the signal only has non-zero Fourier coefficient at discrete values of $\omega_k=k\cdot\frac{2\pi}{T}$, with $T$ the period of the signal. We can understand this by using the convolution from the previous section, see {ref}`fig:Convolutie1`.
 
@@ -347,11 +346,12 @@ We only have to consider the information of a single period when transforming th
 
 Still, a computer works with not only a discrete frequency spectrum but also with discretised time. The Fourier transforms for these signals will be covered in the next two sections where we look at the Discrete Fourier Transform and the Discrete Time Fourier Transform.
 
-**Wikipedia:** <http://en.wikipedia.org/wiki/Fourier_series>
+[**Wikipedia article on Fourier Series**](http://en.wikipedia.org/wiki/Fourier_series)
+
 
 **3: Discrete Time Fourier Transform (DTFT)**
 
-*`$x(t)$ is discrete and aperiodic`*
+***$x(t)$ is discrete and aperiodic***
 
 Suppose we make a discrete set of measurements with a time interval $\Delta t$ between subsequent data points. Instead of a continuous signal $x(t)$ we are now dealing with a sampled signal $x_n=x[n\Delta t]$, a list of numbers wherein each number belongs to a specific discrete value of time $n\Delta t$. The DTFT is given by:
 

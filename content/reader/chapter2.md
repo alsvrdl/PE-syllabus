@@ -125,8 +125,8 @@ We can see the result in {numref}`fig:concos`. Now we would like to see if this 
 $$
 \begin{aligned}
 Y(\omega)
-&=\frac{1}{2\pi} X_1(\omega) \otimes X_2(\omega)
- =\frac{1}{2\pi}\int_{-\infty}^\infty X_1(\tilde{\omega}) X_2(\omega-\tilde{\omega}) \,\mathrm{d}\tilde{\omega}\\
+&=\frac{1}{2\pi} X_1(\omega) \otimes X_2(\omega)\\
+&=\frac{1}{2\pi}\int_{-\infty}^\infty X_1(\tilde{\omega}) X_2(\omega-\tilde{\omega}) \,\mathrm{d}\tilde{\omega}\\
 &=\frac{\pi}{2}\int_{-\infty}^\infty
 \left(\delta(\tilde{\omega}+\omega_1)+\delta(\tilde{\omega}-\omega_1)\right)
 \left(\delta(\omega-\tilde{\omega}-\omega_2)+\delta(\omega-\tilde{\omega}+\omega_1)\right)
@@ -160,6 +160,18 @@ Y(\omega)
 $$
 
 And we see that this is indeed equal to Equation {eq}`eq:Ycos`. This example for the cosines extends to other convolutions with delta functions as we shall see in the next example.
+
+Now use the fact that when integrating the product of two delta functions you can substitute the value of $\tilde{\omega}$ that makes the argument of the second delta function $0$, into the first delta function:
+\begin{align*}
+\int_{-\infty}^\infty\delta(\tilde{\omega}+\omega_1)\delta(\omega-\tilde{\omega}-\omega_2)\,\mathrm{d}\tilde{\omega}=\delta(\omega+\omega_1-\omega_2) \,.
+\end{align*}
+When we use this we get:
+\begin{multline}
+Y(\omega)=\frac{\pi}{2}(\delta(\omega+\omega_1+\omega_2)+\delta(\omega-\omega_1-\omega_2)\\
++\delta(\omega+\omega_1-\omega_2)+\delta(\omega-\omega_1+\omega_2)) \,.
+\end{multline}
+And we see that this is indeed equal to Equation \ref{eq:Ycos}. This example for the cosines extends to other convolutions with delta functions as we shall see in the next example.
+
 
 
 [^cos-ft]: The Fourier transform of $\cos(\omega_0 t)$ is $\pi\left(\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right)$.

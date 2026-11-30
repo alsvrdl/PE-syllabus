@@ -159,5 +159,7 @@ frequency response of the individual components in the circuit. Because
 the system is linear simple rules exist to add the response of the
 different components.
 
+{eq}`eq:convolution`
+
 [^1]: This response is a complex quantity and contains a frequency
     dependent amplitude and phase response

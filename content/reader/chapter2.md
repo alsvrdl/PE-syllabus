@@ -166,10 +166,10 @@ Now use the fact that when integrating the product of two delta functions you ca
 \int_{-\infty}^\infty\delta(\tilde{\omega}+\omega_1)\delta(\omega-\tilde{\omega}-\omega_2)\,\mathrm{d}\tilde{\omega}=\delta(\omega+\omega_1-\omega_2) \,.
 \end{align*}
 When we use this we get:
-\begin{multline}
+\begin{align*}
 Y(\omega)=\frac{\pi}{2}(\delta(\omega+\omega_1+\omega_2)+\delta(\omega-\omega_1-\omega_2)\\
 +\delta(\omega+\omega_1-\omega_2)+\delta(\omega-\omega_1+\omega_2)) \,.
-\end{multline}
+\end{align*}
 And we see that this is indeed equal to Equation \ref{eq:Ycos}. This example for the cosines extends to other convolutions with delta functions as we shall see in the next example.
 
 

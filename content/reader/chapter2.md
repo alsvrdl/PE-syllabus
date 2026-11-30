@@ -190,6 +190,10 @@ Example of how modulation of a (radio) signal can be understood using convolutio
 
 Amplitude modulation has a number of advantages and disadvantages compared to other modulation techniques such as frequency modulation (FM). In FM, the frequency of the carrier wave is modulated instead of the amplitude as in AM. One disadvantage of AM is that it is very sensitive to interference. An advantage is that multiple signals can be listened to simultaneously, whereas doing this with FM would result in a whistling tone. Furthermore, FM requires a larger bandwidth, meaning fewer signals fit within a given frequency range. 
 
+```{exercise}
+:label: my-exercise
+:class: dropdown
+```
 
 [^cos-ft]: The Fourier transform of $\cos(\omega_0 t)$ is $\pi\left(\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right)$.
 [^reference]: In the second-to-last line of the derivation we have used

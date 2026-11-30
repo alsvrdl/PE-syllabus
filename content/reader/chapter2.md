@@ -190,7 +190,9 @@ Example of how modulation of a (radio) signal can be understood using convolutio
 
 Amplitude modulation has a number of advantages and disadvantages compared to other modulation techniques such as frequency modulation (FM). In FM, the frequency of the carrier wave is modulated instead of the amplitude as in AM. One disadvantage of AM is that it is very sensitive to interference. An advantage is that multiple signals can be listened to simultaneously, whereas doing this with FM would result in a whistling tone. Furthermore, FM requires a larger bandwidth, meaning fewer signals fit within a given frequency range. 
 
-```{exercise}
+To familiarise yourself with 
+
+```{exercise} Exercise set 
 :label: my-exercise
 :class: dropdown
 (sectie:Modulatie)=
@@ -220,9 +222,6 @@ By using a different carrier-wave frequency for every radio station, multiple ra
 Example of how modulation of a (radio) signal can be understood using convolution. Above is the direct multiplication of the signal with a rapidly oscillating cosine. Below is the absolute value of the convolution of the Fourier transforms of both signals. The amplitude spectrum of the Fourier transform of a real signal is symmetric. We see that the frequency spectrum of the signal is shifted in the frequency domain. This modulation is used to allow multiple radio stations to be transmitted without interference occurring; low-frequency signals can only be received efficiently with large antennas.
 ```
 
-Amplitude modulation has a number of advantages and disadvantages compared to other modulation techniques such as frequency modulation (FM). In FM, the frequency of the carrier wave is modulated instead of the amplitude as in AM. One disadvantage of AM is that it is very sensitive to interference. An advantage is that multiple signals can be listened to simultaneously, whereas doing this with FM would result in a whistling tone. Furthermore, FM requires a larger bandwidth, meaning fewer signals fit within a given frequency range. 
-
-```
 
 [^cos-ft]: The Fourier transform of $\cos(\omega_0 t)$ is $\pi\left(\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right)$.
 [^reference]: In the second-to-last line of the derivation we have used

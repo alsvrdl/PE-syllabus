@@ -6,14 +6,6 @@ numbering:
   exercise:
     enumerator: set E.%s
 ---
-
-:::{figure} image.png
-:label: my-box
-:kind: box
-
-This figure will be numbered as "Box 1"
-:::
-
 In physical experiments, we measure signals for a certain amount of time after which the signal is cut off, this is called windowing. Moreover, the measuring of physical phenomena takes place at discrete time intervals through sampling. This is necessary when the measurements have to be digitized before they can be processed by a computer.
 
 However, sampling and windowing will cause artifacts in the information contained within the signal. For instance, sampling causes high-frequency changes between two sample points to not be recorded. Before we explore artifacts further in Section {ref}`sectie:artefacten` we introduce a powerful mathematical tool that will simplify the interpretation of the processes that cause these artifacts, namely convolution.
@@ -95,7 +87,7 @@ The convolution of two signals is generally not very easy to visualize. In Karu'
 
 We will use convolution with delta functions in both the time and frequency domains, as shown in {numref}`fig-Modulatie`, {numref}`fig-Convolutie1`, and {numref}`fig-Convolutie2`. Why convolution with a delta function is so important will be shown in the first example. In the second example we show how convolution can be used to explain how an AM radio signal is modulated.
 
-### Example convolution 1: Product of cosines
+## Example convolution 1: Product of cosines
 
 To make direct use of the previous proof, we consider the product of two cosines with frequencies $\omega_1$ and $\omega_2$:
 
@@ -170,7 +162,7 @@ $$
 We see that this is indeed equal to Equation {eq}`eq:Ycos`. This example for the cosines extends to other convolutions with delta functions, as we shall see in the next example.
 
 (sectie:Modulatie)=
-### Example convolution 2: Modulation of radio signals
+## Example convolution 2: Modulation of radio signals
 
 - **Question:** Explain what the frequency spectrum looks like after amplitude modulation with a signal of $100\,\mathrm{kHz}$ is applied to a radio signal with a bandwidth of $5\,\mathrm{kHz}$ by using the convolution theorem.
 
@@ -260,7 +252,7 @@ Figure {ref}`fig:fouriertransforms` gives an overview of the four Fourier transf
 
 [^ft-definitions]: The definitions sometimes differ from other sources in the pre-factors used, pluses and minuses, and whether angular frequency $\omega$ or frequency $f$ is used.
 
-### I: Fourier Transform (FT)
+**I: Fourier Transform (FT)**
 
 *x(t) is continuous and aperiodic*
 

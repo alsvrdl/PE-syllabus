@@ -198,7 +198,7 @@ To familiarise yourself with convolution you can do the following exercise set:
 
 *Parts from the exam 'Signaalverwerking en Ruis' 2013*
 
-```{figure} ../figures/AM.png
+```{figure} ../figures/AMdemod.png
 :width: 100%
 
 The figure above shows the frequency spectrum of an audio signal we wish to send over the radio.

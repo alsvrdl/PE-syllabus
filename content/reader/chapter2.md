@@ -214,17 +214,17 @@ $$
 
 where $x(t)$, $X(\omega)$ are the original audio signal and its Fourier transform, and $A_1$, $\omega_d$ are the amplitude and angular frequency of the carrier signal, and of course $\omega = 2 \pi f$.
 
-a) Reproduce/make a quick sketch of $|U(f)|$.
+  a) Reproduce/make a quick sketch of $|U(f)|$.
 
-b) We now wish to listen to the radio, i.e. retrieve the original audio signal from the modulated one. To do so our radio receiver again multiplies the radio signal with a carrier wave of the same frequency (we tune in to the correct radio station):
+  b) We now wish to listen to the radio, i.e. retrieve the original audio signal from the modulated one. To do so our radio receiver again multiplies the radio signal with a carrier wave of the same frequency   (we tune in to the correct radio station):
 
-$$
-y(t)=u(t) A_2 \cos(\omega_d t) \,.
-$$
+  $$
+  y(t)=u(t) A_2 \cos(\omega_d t) \,.
+  $$
 
-Again using the convolution theorem, give an expression for $Y(\omega)$ and/or make a sketch of the resulting $|Y(f)|$ by using the translation properties of a convolution with the delta function.
+  Again using the convolution theorem, give an expression for $Y(\omega)$ and/or make a sketch of the resulting $|Y(f)|$ by using the translation properties of a convolution with the delta function.
 
-c) What further operation must we perform to retrieve our original audio signal $x(t)$? Show/argue that it will have an amplitude factor $\frac{1}{2}A_1 A_2$.
+  c) What further operation must we perform to retrieve our original audio signal $x(t)$? Show/argue that it will have an amplitude factor $\frac{1}{2}A_1 A_2$.
 ```
 ```{solution} exercise set
 :class: dropdown

@@ -193,32 +193,39 @@ Amplitude modulation has a number of advantages and disadvantages compared to ot
 To familiarise yourself with convolution you can do the following exercise set:
 
 ```{exercise} exercise set
-:label: my-exercise
-:class: dropdown
-:enumerator: 
+# Radio: Fourier Transforms and Convolution
 
-- **Question:** Explain what the frequency spectrum looks like after amplitude modulation with a signal of $100\,\mathrm{kHz}$ is applied to a radio signal with a bandwidth of $5\,\mathrm{kHz}$ by using the convolution theorem.
+*Parts from the exam 'Signaalverwerking en Ruis' 2013*
 
-- **Answer:** Amplitude modulation (AM) is a simple form of modulation wherein an original data signal $x(t)$ is multiplied by a carrier signal, a cosine with frequency $f_d$ (angular frequency $\omega_d = 2\pi f_d$) and amplitude $A$, to create a new signal $u(t)$. Multiplication in the time domain corresponds to convolution in the frequency domain. A single cosine with frequency $f$ consists of two delta functions at $-f$ and $f$ in the frequency domain. This gives
-
-$$
-\begin{aligned}
-u(t) &= x(t)\,A\cos(\omega_d t)\,, \\
-U(\omega) &= \frac{1}{2\pi}X(\omega)\otimes
-A\left[\pi\left(\delta(\omega-\omega_d)+\delta(\omega+\omega_d)\right)\right]\, .
-\end{aligned}
-$$
-
-For $f_d = 100\,\mathrm{kHz}$ and $X(\omega)$ only having non-zero values between $-5\,\mathrm{kHz}$ and $5\,\mathrm{kHz}$, the result is shown in {ref}`fig:Modulatie`.
-
-By using a different carrier-wave frequency for every radio station, multiple radio stations can be received simultaneously because they are distinguishable from one another in the frequency domain. The difference between the highest and lowest absolute value of the signal frequency is called the bandwidth.
-
-```{figure} ../figures/H2_modulatie.png
+```{figure} ../figures/AM.png
 :width: 100%
-:name: fig:Modulatie
-:label: fig:Modulatie
+```
 
-Example of how modulation of a (radio) signal can be understood using convolution. Above is the direct multiplication of the signal with a rapidly oscillating cosine. Below is the absolute value of the convolution of the Fourier transforms of both signals. The amplitude spectrum of the Fourier transform of a real signal is symmetric. We see that the frequency spectrum of the signal is shifted in the frequency domain. This modulation is used to allow multiple radio stations to be transmitted without interference occurring; low-frequency signals can only be received efficiently with large antennas.
+The figure above shows the frequency spectrum of an audio signal we wish to send over the radio.
+
+In the lecture, as well as in example 2 on page 44 of the reader, we have seen an example of using amplitude modulation (AM) to do so. From the convolution theorem it followed that for the radio signal $u(t)$ (eq 2.7 in the reader):
+
+$$
+u(t)=x(t) A_1 \cos(\omega_d t) \,,
+$$
+
+$$
+U(\omega)= \frac{1}{2\pi} X(\omega) \otimes A_1 \left(\pi(\delta(\omega-\omega_d)+\delta(\omega+\omega_d))\right) \,,
+$$
+
+where $x(t)$, $X(\omega)$ are the original audio signal and its Fourier transform, and $A_1$, $\omega_d$ are the amplitude and angular frequency of the carrier signal, and of course $\omega = 2 \pi f$.
+
+a) Reproduce/make a quick sketch of $|U(f)|$.
+
+b) We now wish to listen to the radio, i.e. retrieve the original audio signal from the modulated one. To do so our radio receiver again multiplies the radio signal with a carrier wave of the same frequency (we tune in to the correct radio station):
+
+$$
+y(t)=u(t) A_2 \cos(\omega_d t) \,.
+$$
+
+Again using the convolution theorem, give an expression for $Y(\omega)$ and/or make a sketch of the resulting $|Y(f)|$ by using the translation properties of a convolution with the delta function.
+
+c) What further operation must we perform to retrieve our original audio signal $x(t)$? Show/argue that it will have an amplitude factor $\frac{1}{2}A_1 A_2$.
 ```
 ```{solution} exercise set
 :class: dropdown

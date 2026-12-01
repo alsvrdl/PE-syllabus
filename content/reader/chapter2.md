@@ -226,7 +226,7 @@ where $x(t)$, $X(\omega)$ are the original audio signal and its Fourier transfor
 
   c) What further operation must we perform to retrieve our original audio signal $x(t)$? Show/argue that it will have an amplitude factor $\frac{1}{2}A_1 A_2$.
 ```
-```{solution} exercise set
+```{solution}
 :class: dropdown
 the solutions
 ```

@@ -199,7 +199,6 @@ To familiarise yourself with convolution you can do the following exercise set:
 
 ```{figure} ../figures/AM.png
 :width: 100%
-```
 
 The figure above shows the frequency spectrum of an audio signal we wish to send over the radio.
 

@@ -262,6 +262,7 @@ Figure {ref}`fig:fouriertransforms` gives an overview of the four Fourier transf
 [^ft-definitions]: The definitions sometimes differ from other sources in the pre-factors used, pluses and minuses, and whether angular frequency $\omega$ or frequency $f$ is used.
 
 **1: Fourier Transform (FT)**
+
 ***x(t) is continuous and aperiodic***
 
 All the information in a signal $x(t)$ is transferred, by means of the Fourier Transform, to a continuous function $X(\omega)$ in the frequency domain:
@@ -325,7 +326,7 @@ This theorem is useful when calculating the contribution of noise to your signal
 
 **2: Fourier Series (FS)**
 
-***$x(t)$ is continuous and periodic/finite`***
+***$x(t)$ is continuous and periodic/finite***
 
 When a signal is periodic we see that the Fourier Transform of the signal only has non-zero Fourier coefficient at discrete values of $\omega_k=k\cdot\frac{2\pi}{T}$, with $T$ the period of the signal. We can understand this by using the convolution from the previous section, see {ref}`fig:Convolutie1`.
 

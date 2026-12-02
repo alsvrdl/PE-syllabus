@@ -16,7 +16,7 @@ project:
   references:
     myst-guide: https://mystmd.org/guide
   static_files:
-    - content/interactive_figures
+    - content/interactive_figures/aliasing2.html
 
   date: 2025-10-20 # ${BUILD_DATE} 
   github: https://github.com/alsvrdl/PE-syllabus

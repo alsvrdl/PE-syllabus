@@ -375,3 +375,11 @@ Where $\tilde{\omega}=\omega\Delta t$ is the normalized (dimensionless) angular 
 [^reference]: In the second-to-last line of the derivation we have used
 $\frac{1}{2\pi}\int_{-\infty}^{\infty} e^{ix(a-b)}\,\mathrm{d}x
 =\delta(a-b)$.
+
+
+##4: Test: ALiasing##
+
+Here is an example of aliasing
+
+:class: question
+if you want buy an amplifier, does it make sense to look at its noise level without looking at its bandwidth? Why (not)?

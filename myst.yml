@@ -15,6 +15,8 @@ project:
     content: CC-BY-4.0
   references:
     myst-guide: https://mystmd.org/guide
+  static_files:
+    - content/interactive_figures
 
   date: 2025-10-20 # ${BUILD_DATE} 
   github: https://github.com/alsvrdl/PE-syllabus
@@ -42,9 +44,9 @@ project:
 
   toc:
     - file: index.md    
-    - file: content/reader/Introduction
-    - file: content/reader/chapter0
-    - file: content/reader/chapter2
+    - file: content/reader/Introduction.md
+    - file: content/reader/chapter0.md
+    - file: content/reader/chapter2.md
     - file: content/executable_test.ipynb
   abbreviations:
     JB2: Jupyter Book 2

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aliasing demonstration (time + FFT)</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  /* Fill the iframe exactly: controls on top, the two plots share the remaining height */
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; padding: 6px 8px;
+         color: #222; display: flex; flex-direction: column; }
+  .controls { flex: none; display: grid; grid-template-columns: max-content 1fr 6em; gap: 4px 10px;
+              align-items: center; max-width: 900px; margin-bottom: 4px; font-size: 14px; }
+  .controls input[type=range] { width: 100%; }
+  .controls input[type=number] { width: 100%; }
+  .plot { flex: 1 1 0; min-height: 0; width: 100%; }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <label for="f">Signal frequency f (Hz)</label>
+  <input id="f" type="range" min="1" max="100000" step="1" value="5000">
+  <input id="f_num" type="number" min="1" max="100000" step="1" value="5000">
+
+  <label for="fs">Sampling rate f<sub>s</sub> (Hz)</label>
+  <input id="fs" type="range" min="10" max="50000" step="1" value="40000">
+  <input id="fs_num" type="number" min="10" max="50000" step="1" value="40000">
+</div>
+
+<div id="time_plot" class="plot"></div>
+<div id="freq_plot" class="plot"></div>
+
+<script>
+// ---------------- Parameters (same as the Python version) ----------------
+const T = 0.1;                    // signal duration (s)
+const N_CONT = 4000;              // points for the "continuous" curve in the visible window
+const TIME_RANGE = [0, 0.001];    // initial time-axis view (s)
+const FREQ_RANGE = [-60e3, 60e3]; // initial frequency-axis view (Hz)
+
+let tView = TIME_RANGE.slice();   // current visible time window (updated on zoom/pan)
+
+// ---------------- Helpers ----------------
+function linspace(a, b, n) {
+  const out = new Float64Array(n);
+  const step = (b - a) / (n - 1);
+  for (let i = 0; i < n; i++) out[i] = a + i * step;
+  return out;
+}
+
+// Number of samples exactly as np.arange(0, T, 1/fs) produces them
+function numSamples(fs) { return Math.ceil(T / (1 / fs)); }
+
+// |DFT| of x[n] = sin(a n), n = 0..N-1, at every bin k.
+// Uses the closed-form geometric sum, so it gives the same numbers as
+// np.abs(np.fft.fft(x_samp)) but in O(N) instead of needing an FFT library.
+function sineSpectrumMag(a, N) {
+  const mag = new Float64Array(N);
+  // G(phi) = sum_{n=0}^{N-1} e^{i phi n} = e^{i phi (N-1)/2} * sin(N phi/2) / sin(phi/2)
+  function G(phi) {
+    const s = Math.sin(phi / 2);
+    // phi is a multiple of 2*pi: every term is 1, so the sum is exactly N
+    if (Math.abs(s) < 1e-12) return [N, 0];
+    const amp = Math.sin(N * phi / 2) / s;
+    const ph = phi * (N - 1) / 2;
+    return [amp * Math.cos(ph), amp * Math.sin(ph)];
+  }
+  for (let k = 0; k < N; k++) {
+    const b = 2 * Math.PI * k / N;
+    const [r1, i1] = G(a - b);
+    const [r2, i2] = G(-a - b);
+    // X = (G1 - G2) / (2i)  ->  |X| = |G1 - G2| / 2
+    mag[k] = Math.hypot(r1 - r2, i1 - i2) / 2;
+  }
+  return mag;
+}
+
+// fftshift-ed frequency axis and magnitudes (sorted from -fs/2 to +fs/2)
+function shiftedSpectrum(mag, fs) {
+  const N = mag.length;
+  const half = Math.floor(N / 2);
+  const freqs = new Float64Array(N), vals = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const k = (i + N - half) % N;          // index after fftshift
+    const kk = k < Math.ceil(N / 2) ? k : k - N; // np.fft.fftfreq convention
+    freqs[i] = kk * fs / N;
+    vals[i] = mag[k];
+  }
+  return [freqs, vals];
+}
+
+function vline(x, color, dash, width) {
+  return { type: "line", xref: "x", yref: "paper", x0: x, x1: x, y0: 0, y1: 1,
+           line: { color, dash, width } };
+}
+function vlabel(x, text, color, y) {
+  return { x, y, xref: "x", yref: "paper", text, showarrow: false,
+           xanchor: "left", font: { color }, bgcolor: "rgba(255,255,255,0.7)" };
+}
+
+// ---------------- Plots ----------------
+const timeLayout = {
+  title: { text: "Time domain" },
+  margin: { t: 30, r: 15, b: 40, l: 55 },
+  xaxis: { title: { text: "Time (s)" }, range: TIME_RANGE.slice() },
+  yaxis: { title: { text: "Amplitude" }, range: [-1.15, 1.15] },
+  legend: { orientation: "h", x: 1, xanchor: "right", y: 1.15 },
+};
+const freqLayout = {
+  title: { text: "Frequency domain (FFT)" },
+  margin: { t: 30, r: 15, b: 40, l: 55 },
+  xaxis: { title: { text: "Frequency (Hz)" }, range: FREQ_RANGE.slice() },
+  yaxis: { title: { text: "Magnitude" }, rangemode: "tozero" },
+  showlegend: false,
+};
+const config = { responsive: true, displaylogo: false };
+
+Plotly.newPlot("time_plot", [
+  { x: [], y: [], mode: "lines", name: "Original", line: { color: "#1f4fd1", width: 1 } },
+  { x: [], y: [], mode: "markers", name: "Samples", marker: { color: "#d62728", size: 7 } },
+], timeLayout, config);
+
+Plotly.newPlot("freq_plot", [
+  { x: [], y: [], mode: "lines", name: "FFT", line: { color: "#2ca02c", width: 2 } },
+], freqLayout, config);
+
+// ---------------- Update ----------------
+function update() {
+  const f = Number(document.getElementById("f").value);
+  const fs = Number(document.getElementById("fs").value);
+
+  // Time domain: only compute what is visible, so the curve stays smooth when zooming
+  const t0 = Math.max(0, tView[0]), t1 = Math.min(T, tView[1]);
+  const tCont = linspace(t0, t1, N_CONT);
+  const xCont = tCont.map(t => Math.sin(2 * Math.PI * f * t));
+
+  const nFirst = Math.max(0, Math.ceil(t0 * fs));
+  const nLast = Math.min(numSamples(fs) - 1, Math.floor(t1 * fs));
+  const tSamp = [], xSamp = [];
+  for (let n = nFirst; n <= nLast; n++) {
+    const t = n / fs;
+    tSamp.push(t);
+    xSamp.push(Math.sin(2 * Math.PI * f * t));
+  }
+
+  Plotly.restyle("time_plot", { x: [tCont, tSamp], y: [xCont, xSamp] }, [0, 1]);
+
+  // Frequency domain: DFT of all samples over the full duration T
+  const N = numSamples(fs);
+  const mag = sineSpectrumMag(2 * Math.PI * f / fs, N);
+  const [freqs, vals] = shiftedSpectrum(mag, fs);
+
+  Plotly.update("freq_plot", { x: [freqs], y: [vals] }, {
+    shapes: [
+      vline(fs / 2, "#1f4fd1", "dot", 1),
+      vline(fs, "#1f4fd1", "dot", 1),
+      vline(f, "#d62728", "dash", 2),
+    ],
+    annotations: [
+      vlabel(fs / 2, `fs/2 = ${fs / 2} Hz`, "#1f4fd1", 0.95),
+      vlabel(fs, `fs = ${fs} Hz`, "#1f4fd1", 0.82),
+      vlabel(f, `f = ${f} Hz`, "#d62728", 0.69),
+    ],
+  });
+}
+
+// Recompute the continuous curve when the user zooms/pans the time plot
+document.getElementById("time_plot").on("plotly_relayout", ev => {
+  if (ev["xaxis.range[0]"] !== undefined) {
+    tView = [ev["xaxis.range[0]"], ev["xaxis.range[1]"]];
+    update();
+  } else if (ev["xaxis.autorange"]) {
+    tView = [0, T];
+    update();
+  }
+});
+
+// ---------------- Wire up controls ----------------
+function link(rangeId, numId) {
+  const r = document.getElementById(rangeId), n = document.getElementById(numId);
+  r.addEventListener("input", () => { n.value = r.value; update(); });
+  n.addEventListener("change", () => {
+    const v = Math.min(Number(n.max), Math.max(Number(n.min), Math.round(Number(n.value) || 0)));
+    n.value = v; r.value = v; update();
+  });
+}
+link("f", "f_num");
+link("fs", "fs_num");
+
+update();
+</script>
+</body>
+</html>

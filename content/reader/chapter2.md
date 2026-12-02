@@ -371,15 +371,20 @@ x_n &= \frac{1}{2\pi}\int_{-\pi}^{\pi} X(\tilde{\omega})e^{i\tilde{\omega}n}\,\m
 
 Where $\tilde{\omega}=\omega\Delta t$ is the normalized (dimensionless) angular frequency with $\omega$ the physical frequency.
 
+
+# Test: Aliasing
+
+Here is an example of aliasing
+
+```{iframe} /interactive_figures/aliasing2.html
+:class: dropdown
+:width: 100%
+
+```
+
+
 [^cos-ft]: The Fourier transform of $\cos(\omega_0 t)$ is $\pi\left(\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right)$.
 [^reference]: In the second-to-last line of the derivation we have used
 $\frac{1}{2\pi}\int_{-\infty}^{\infty} e^{ix(a-b)}\,\mathrm{d}x
 =\delta(a-b)$.
 
-
-##4: Test: ALiasing##
-
-Here is an example of aliasing
-
-:class: question
-if you want buy an amplifier, does it make sense to look at its noise level without looking at its bandwidth? Why (not)?

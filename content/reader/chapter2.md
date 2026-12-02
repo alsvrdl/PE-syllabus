@@ -376,7 +376,7 @@ Where $\tilde{\omega}=\omega\Delta t$ is the normalized (dimensionless) angular 
 
 Here is an example of aliasing
 
-```{iframe} /aliasing2.html
+```{iframe} /PE-syllabus/_public/aliasing2.html
 :class: dropdown
 :width: 100%
 
